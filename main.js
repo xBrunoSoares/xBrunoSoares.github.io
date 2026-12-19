@@ -54,6 +54,24 @@ const caption = viewer.querySelector('figcaption');
 const artwork = new Image();
 viewer.querySelector('figure').prepend(artwork);
 
+document.querySelectorAll('.gallery').forEach(gallery => {
+  const preview = gallery.querySelector('.project-art');
+  const choices = [...gallery.querySelectorAll('.thumbnails a')];
+  choices.forEach((choice, index) => {
+    choice.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      choices.forEach(item => item.removeAttribute('aria-current'));
+      choice.setAttribute('aria-current', 'true');
+      preview.href = choice.href;
+      preview.querySelector('img').alt = choice.querySelector('img').alt;
+      preview.querySelector('img').src = choice.href;
+      preview.querySelector('span').textContent =
+        `${index + 1} / ${choices.length} · ${choice.getAttribute('aria-label')}`;
+    });
+  });
+});
+
 document.querySelectorAll('.project-art').forEach(link => {
   link.addEventListener('click', event => {
     if (!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
